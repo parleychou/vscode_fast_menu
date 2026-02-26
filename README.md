@@ -1,45 +1,116 @@
-# Add VS Code and Kiro to Windows Context Menu
+# Windows Context Menu Manager
 
-This script adds both "Open with VS Code" and "Open with Kiro" options to Windows Explorer context menu.
+一个可配置的 Windows 右键菜单管理器，支持添加自定义文件夹快速访问选项。
 
-## Features
+## 功能特性
 
-- **Right-click on folder background**: Open VS Code or Kiro in current folder (equivalent to `code .` or `kiro .`)
-- **Right-click on selected folder**: Open the selected folder with VS Code or Kiro
-- **Right-click on selected file**: Open the selected file with VS Code or Kiro
+### 快速访问文件夹
+- **右键桌面或文件夹空白处**：显示配置的常用文件夹列表，快速打开
+- **支持自定义配置**：通过 `config.json` 配置要显示的文件夹和别名
 
-## Usage
+### 传统功能（已废弃）
+> 早期版本支持添加 VS Code 和 Kiro 到右键菜单，该功能已不再维护。
 
-### Installation
+## 使用方法
 
-1. Double-click `add-vscode-kiro-context-menu.reg`
-2. Click "Yes" to confirm adding to registry
+### 安装
 
-### Uninstallation
+1. 以管理员身份运行 PowerShell
+2. 执行：`.\manage.ps1 install`
 
-1. Double-click `remove-vscode-kiro-context-menu.reg`
-2. Click "Yes" to confirm removing from registry
+### 卸载
 
-## Notes
+1. 以管理员身份运行 PowerShell
+2. 执行：`.\manage.ps1 uninstall`
 
-- If your installation paths are different, modify the paths in the `.reg` file
-- Common VS Code installation paths:
-  - `C:\Users\YourUsername\AppData\Local\Programs\Microsoft VS Code\Code.exe` (User installation)
-  - `C:\Program Files\Microsoft VS Code\Code.exe` (System installation)
-- Common Kiro installation paths:
-  - `C:\Users\YourUsername\AppData\Local\Programs\Kiro\Kiro.exe` (User installation)
-- Save the file after modification, then double-click to run
+### 更新配置
 
-## How to Find Installation Paths
-
-In Command Prompt:
-```cmd
-where code
-where kiro
-```
-
-Or in PowerShell:
+修改 `config.json` 后，执行：
 ```powershell
-(Get-Command code).Source
-(Get-Command kiro).Source
+.\manage.ps1 update
 ```
+
+### 查看状态
+
+```powershell
+.\manage.ps1 status
+```
+
+## 配置文件 (config.json)
+
+```json
+{
+  "menuName": "打开常用文件夹",
+  "menuIcon": "shell32.dll,3",
+  "items": [
+    {
+      "alias": "文件夹别名",
+      "path": "文件夹路径"
+    }
+  ]
+}
+```
+
+### 配置说明
+
+| 字段 | 说明 |
+|------|------|
+| `menuName` | 右键菜单显示的名称 |
+| `menuIcon` | 菜单图标（可选，默认 `shell32.dll,3`） |
+| `items` | 文件夹列表 |
+| `items[].alias` | 文件夹显示的别名 |
+| `items[].path` | 文件夹的实际路径 |
+
+### 示例配置
+
+```json
+{
+  "menuName": "快速访问",
+  "menuIcon": "imageres.dll,1",
+  "items": [
+    {
+      "alias": "工作项目",
+      "path": "E:\\Projects"
+    },
+    {
+      "alias": "下载",
+      "path": "C:\\Users\\YourName\\Downloads"
+    },
+    {
+      "alias": "桌面",
+      "path": "C:\\Users\\YourName\\Desktop"
+    }
+  ]
+}
+```
+
+## 可用图标
+
+Windows 系统提供多种图标选择：
+- `shell32.dll,3` - 默认文件夹图标
+- `imageres.dll,1` - 蓝色文件夹图标
+- `imageres.dll,2` - 黄色文件夹图标
+- 更多图标可通过系统 DLL 文件查找
+
+## 管理命令
+
+| 命令 | 说明 |
+|------|------|
+| `.\manage.ps1 install` | 安装/注册右键菜单 |
+| `.\manage.ps1 uninstall` | 卸载/移除右键菜单 |
+| `.\manage.ps1 update` | 更新配置（先卸载再安装） |
+| `.\manage.ps1 status` | 查看当前状态和配置 |
+| `.\manage.ps1 help` | 显示帮助信息 |
+
+## 注意事项
+
+- 必须以**管理员身份**运行 PowerShell
+- 修改配置后需要运行 `update` 命令才能生效
+- 如果菜单没有立即显示，可以尝试重启资源管理器：
+  ```powershell
+  taskkill /f /im explorer.exe && Start-Process explorer
+  ```
+
+## 许可证
+
+MIT
