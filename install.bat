@@ -1,17 +1,26 @@
 @echo off
 chcp 65001 >nul
+
+:: ---- Request administrator elevation if not already elevated ----
+net session >nul 2>&1
+if %errorlevel% neq 0 (
+    echo Requesting administrator privileges...
+    PowerShell -Command "Start-Process cmd -ArgumentList '/c \"\"%~f0\"\"' -Verb RunAs"
+    exit /b
+)
+
 echo ============================================
-echo  Windows 右键菜单管理器
+echo  Windows Context Menu Manager
 echo ============================================
 echo.
-echo 请选择操作:
-echo   1. 安装菜单
-echo   2. 卸载菜单
-echo   3. 更新菜单
-echo   4. 查看状态
-echo   5. 退出
+echo Please select an action:
+echo   1. Install menu
+echo   2. Uninstall menu
+echo   3. Update menu
+echo   4. Show status
+echo   5. Exit
 echo.
-set /p choice=请输入数字 (1-5): 
+set /p choice=Enter number (1-5): 
 
 if "%choice%"=="1" (
     PowerShell -ExecutionPolicy Bypass -File "%~dp0manage.ps1" install
@@ -22,7 +31,7 @@ if "%choice%"=="1" (
 ) else if "%choice%"=="4" (
     PowerShell -ExecutionPolicy Bypass -File "%~dp0manage.ps1" status
 ) else (
-    echo 退出
+    echo Exiting...
     exit /b
 )
 

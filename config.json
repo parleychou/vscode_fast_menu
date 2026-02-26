@@ -1,25 +1,25 @@
 {
   "menuName": "打开常用文件夹",
-  "menuIcon": "",
+  "menuIcon": "shell32.dll,3",
   "items": [
     {
-      "alias": "📁 工作项目",
+      "alias": "工作项目",
       "path": "E:\\LoadCheckProjects"
     },
     {
-      "alias": "📂 下载文件夹",
+      "alias": "下载文件夹",
       "path": "C:\\Users\\Venchy\\Downloads"
     },
     {
-      "alias": "🖼️ 图片素材",
-      "path": "D:\\Design\\Assets"
+      "alias": "图片素材",
+      "path": "D:\\PenguinTrunkBranch\\NSDev"
     },
     {
-      "alias": "📝 文档资料",
-      "path": "C:\\Users\\Venchy\\Documents"
+      "alias": "软件库",
+      "path": "E:\\software"
     },
     {
-      "alias": "💾 备份目录",
+      "alias": "备份目录",
       "path": "E:\\2026\\001_desktoptemp"
     }
   ]
